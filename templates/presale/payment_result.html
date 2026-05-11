@@ -1,0 +1,71 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نتیجه پرداخت - STREET SERMON</title>
+    <link rel="stylesheet" href="{% static 'presale/css/style.css' %}">
+</head>
+
+<body class="payment-result-page">
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="navbar-content">
+            <div class="navbar-logo">
+                <span class="logo-text">RAP BAZAAR</span>
+                <span class="logo-subtitle">پیش‌فروش آلبوم مستقل</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Result Section -->
+    <section class="result-section">
+        <div class="result-container">
+            {% if success %}
+            <div class="result-card success">
+                <div class="result-icon">✓</div>
+                <h1>پرداخت موفق</h1>
+                <p class="result-message">{{ message }}</p>
+                <div class="order-details">
+                    <div class="detail-item">
+                        <span class="detail-label">شماره سفارش:</span>
+                        <span class="detail-value">#{{ order_id }}</span>
+                    </div>
+                </div>
+                <div class="result-actions">
+                    <a href="/" class="btn-primary">بازگشت به صفحه اصلی</a>
+                    <button class="btn-secondary" onclick="downloadReceipt()">دانلود رسید</button>
+                </div>
+            </div>
+            {% else %}
+            <div class="result-card failed">
+                <div class="result-icon">✕</div>
+                <h1>پرداخت ناموفق</h1>
+                <p class="result-message">{{ message }}</p>
+                {% if order_id %}
+                <div class="order-details">
+                    <div class="detail-item">
+                        <span class="detail-label">شماره سفارش:</span>
+                        <span class="detail-value">#{{ order_id }}</span>
+                    </div>
+                </div>
+                {% endif %}
+                <div class="result-actions">
+                    <a href="/" class="btn-primary">دوباره تلاش کنید</a>
+                    <a href="mailto:support@example.com" class="btn-secondary">تماس با پشتیبانی</a>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </section>
+
+    <script>
+        function downloadReceipt() {
+            alert('دانلود رسید به‌زودی فعال می‌شود');
+        }
+    </script>
+</body>
+
+</html>

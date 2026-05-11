@@ -1,0 +1,184 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STREET SERMON - پیش‌فروش آلبوم</title>
+    <link rel="stylesheet" href="{% static 'presale/css/style.css' %}">
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="navbar-content">
+            <div class="navbar-logo">
+                <span class="logo-text">RAP BAZAAR</span>
+                <span class="logo-subtitle">پیش‌فروش آلبوم مستقل</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-left">
+                <div class="title-container">
+                    <h1 class="hero-title glitch" data-text="STREET SERMON">STREET SERMON</h1>
+                </div>
+
+                <p class="hero-description">
+                    برای پیش‌فروش آلبوم، اطلاعاتت را ثبت کن و هر مبلغی که می‌خواهی حمایت کن.
+                    <br>
+                    <span class="highlight">حداقل حمایت ۵۰۰٬۰۰۰ تومان است.</span>
+                </p>
+
+                <div class="badges">
+                    <div class="badge">
+                        <span class="badge-icon">⚡</span>
+                        <span class="badge-text">PRE</span>
+                    </div>
+                    <div class="badge">
+                        <span class="badge-icon">🎤</span>
+                        <span class="badge-text">500K</span>
+                    </div>
+                    <div class="badge">
+                        <span class="badge-icon">🔊</span>
+                        <span class="badge-text">RAW</span>
+                    </div>
+                </div>
+
+                <!-- Album Cover Graphic -->
+                <div class="album-cover">
+                    <div class="vinyl"></div>
+                    <div class="cover-text">STREET<br>SERMON</div>
+                </div>
+            </div>
+
+            <div class="hero-right">
+                <div class="form-card">
+                    <div class="form-header">
+                        <div class="form-title">PRE-SALE</div>
+                        <div class="form-subtitle">فرم پیش‌فروش</div>
+                    </div>
+
+                    <form id="presale-form" class="presale-form" action="#">
+                        {% csrf_token %}
+
+                        <div class="form-group">
+                            <label for="full_name">نام کامل</label>
+                            <input type="text" id="full_name" name="full_name" placeholder="نام و نام خانوادگی"
+                                required>
+                            <span class="form-error" id="error-full_name"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">ایمیل</label>
+                            <input type="email" id="email" name="email" placeholder="your@email.com" required>
+                            <span class="form-error" id="error-email"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="amount">مبلغ حمایت (تومان)</label>
+                            <input type="number" id="amount" name="amount" placeholder="500000" min="500000"
+                                step="10000" required>
+                            <span class="form-help">حداقل: ۵۰۰٬۰۰۰ تومان</span>
+                            <span class="form-error" id="error-amount"></span>
+                        </div>
+
+                        <button type="submit" class="btn-submit">
+                            <span class="btn-text">ثبت حمایت و پیش‌فروش</span>
+                            <span class="btn-icon">→</span>
+                        </button>
+
+                        <span class="form-error" id="error-general"></span>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Marquee Section -->
+    <section class="marquee-section">
+        <div class="marquee">
+            <div class="marquee-content">
+                <span class="marquee-text">SUPPORT THE ARTIST</span>
+                <span class="marquee-separator">●</span>
+                <span class="marquee-text">PRE-SALE</span>
+                <span class="marquee-separator">●</span>
+                <span class="marquee-text">UNDERGROUND ONLY</span>
+                <span class="marquee-separator">●</span>
+                <span class="marquee-text">SUPPORT THE ARTIST</span>
+                <span class="marquee-separator">●</span>
+                <span class="marquee-text">PRE-SALE</span>
+                <span class="marquee-separator">●</span>
+                <span class="marquee-text">UNDERGROUND ONLY</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tracklist Section -->
+    <section class="tracklist">
+        <div class="tracklist-container">
+            <h2 class="tracklist-title">ترک‌لیست</h2>
+            <div class="tracklist-content">
+                <div class="track-item">
+                    <div class="track-number">01</div>
+                    <div class="track-info">
+                        <div class="track-name">INTRO - خیابان سخن</div>
+                        <div class="track-duration">2:45</div>
+                    </div>
+                </div>
+                <div class="track-item">
+                    <div class="track-number">02</div>
+                    <div class="track-info">
+                        <div class="track-name">STREET SERMON - سرمون خیابانی</div>
+                        <div class="track-duration">4:12</div>
+                    </div>
+                </div>
+                <div class="track-item">
+                    <div class="track-number">03</div>
+                    <div class="track-info">
+                        <div class="track-name">UNDERGROUND FLOW - جریان زیرزمینی</div>
+                        <div class="track-duration">3:58</div>
+                    </div>
+                </div>
+                <div class="track-item">
+                    <div class="track-number">04</div>
+                    <div class="track-info">
+                        <div class="track-name">RAW TRUTH - حقیقت خام</div>
+                        <div class="track-duration">5:02</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Canvas for spray tag effect -->
+    <canvas id="spray-canvas" class="spray-canvas"></canvas>
+
+    <!-- Success Modal -->
+    <div id="success-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-icon success">✓</div>
+            <h3>درخواست شما دریافت شد!</h3>
+            <p id="modal-message"></p>
+            <button class="btn-close" onclick="closeModal()">بستن</button>
+        </div>
+    </div>
+
+    <!-- Error Modal -->
+    <div id="error-modal" class="modal">
+        <div class="modal-content error">
+            <div class="modal-icon error">✕</div>
+            <h3>خطا</h3>
+            <p id="error-message"></p>
+            <button class="btn-close" onclick="closeErrorModal()">بستن</button>
+        </div>
+    </div>
+
+    <script src="{% static 'presale/js/app.js' %}"></script>
+</body>
+
+</html>
